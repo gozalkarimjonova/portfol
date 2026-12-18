@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Header from "./assets/components/Header";
 import Footer from "./assets/components/Footer";
@@ -14,6 +14,28 @@ const EMAIL_URL = "mailto:gozalkarimjonova4@gmail.com";
 const TELEGRAM_BOT_URL = "https://t.me/gozalkarimjonova";
 const LOCATION_URL = "https://www.google.com/maps/search/Uzbekistan";
 
+const renderRichText = (text) =>
+  text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={index}>{part.slice(2, -2)}</strong>
+    ) : (
+      <span key={index}>{part}</span>
+    )
+  );
+
+const MARQUEE_ITEMS = [
+  "React.js",
+  "Next.js",
+  "TypeScript",
+  "JavaScript",
+  "Tailwind CSS",
+  "Figma",
+  "Redux / Zustand",
+  "Framer Motion",
+  "Node.js",
+  "Git / GitHub",
+];
+
 function App() {
   const { t } = useSite();
   const [formData, setFormData] = useState({
@@ -22,6 +44,46 @@ function App() {
     subject: "",
     message: "",
   });
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [typedText, setTypedText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    setRoleIndex(0);
+    setTypedText("");
+    setIsDeleting(false);
+  }, [t]);
+
+  useEffect(() => {
+    const roles = t.hero.typed;
+    if (!roles || roles.length === 0) return;
+    const currentRole = roles[roleIndex % roles.length] || "";
+
+    if (!currentRole.startsWith(typedText)) {
+      setTypedText("");
+      return;
+    }
+
+    if (!isDeleting && typedText === currentRole) {
+      const timeout = setTimeout(() => setIsDeleting(true), 1700);
+      return () => clearTimeout(timeout);
+    }
+
+    if (isDeleting && typedText === "") {
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+      return;
+    }
+
+    const timeout = setTimeout(
+      () => {
+        const nextLength = typedText.length + (isDeleting ? -1 : 1);
+        setTypedText(currentRole.slice(0, Math.max(0, nextLength)));
+      },
+      isDeleting ? 40 : 85
+    );
+    return () => clearTimeout(timeout);
+  }, [typedText, isDeleting, roleIndex, t]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -78,8 +140,9 @@ function App() {
               <span className="hero-surname">{t.hero.surname}</span>
             </h1>
             <div className="typed-wrapper">
-              <span className="typed-cursor">&gt; </span>
-              <span className="typed-text">{t.hero.typed[0]} |</span>
+              <span className="typed-cursor">&gt;</span>
+              <span className="typed-text">{typedText}</span>
+              <span className="typed-caret" aria-hidden="true"></span>
             </div>
             <p className="hero-description">{t.hero.description}</p>
             <div className="hero-actions">
@@ -99,11 +162,15 @@ function App() {
           </div>
 
           <div className="hero-right">
+            <div className="floating-chip chip-one">⚛ React • Next.js</div>
+            <div className="floating-chip chip-two">🎨 UI / UX</div>
             <div className="terminal-card">
               <div className="terminal-header">
-                <span className="terminal-dot red"></span>
-                <span className="terminal-dot yellow"></span>
-                <span className="terminal-dot green"></span>
+                <div className="terminal-dots">
+                  <span className="terminal-dot red"></span>
+                  <span className="terminal-dot yellow"></span>
+                  <span className="terminal-dot green"></span>
+                </div>
                 <span className="terminal-title">
                   gozal@portfolio ~ %
                 </span>
@@ -116,7 +183,7 @@ function App() {
                 <div className="terminal-output">
                   {t.terminal.name}
                   <br />
-                  {t.terminal.role} • 1+ year
+                  {t.terminal.role} • 1y 6m
                   <br />
                   {t.terminal.location}
                 </div>
@@ -125,22 +192,28 @@ function App() {
                   <span className="terminal-cmd">cat {t.terminal.catTitle}</span>
                 </div>
                 <div className="terminal-output terminal-code">
-                  {"{"}
+                  <span className="code-brace">{"{"}</span>
                   <br />
-                  &nbsp;&nbsp;"frontend": ["{t.terminal.frontend}"],
+                  &nbsp;&nbsp;<span className="code-key">"frontend"</span>:{" "}
+                  <span className="code-string">
+                    ["{t.terminal.frontend}"]
+                  </span>
+                  ,
                   <br />
-                  &nbsp;&nbsp;"design": ["{t.terminal.design}"],
+                  &nbsp;&nbsp;<span className="code-key">"design"</span>:{" "}
+                  <span className="code-string">["{t.terminal.design}"]</span>,
                   <br />
-                  &nbsp;&nbsp;"tools": ["{t.terminal.tools}"]
+                  &nbsp;&nbsp;<span className="code-key">"tools"</span>:{" "}
+                  <span className="code-string">["{t.terminal.tools}"]</span>
                   <br />
-                  {"}"}
+                  <span className="code-brace">{"}"}</span>
                 </div>
                 <div className="terminal-line">
                   <span className="terminal-prompt">$</span>
                   <span className="terminal-cmd">{t.terminal.statusTitle}</span>
                 </div>
                 <div className="terminal-output terminal-status">
-                  ✦ {t.terminal.status}
+                  <span className="status-dot"></span> {t.terminal.status}
                 </div>
                 <div className="terminal-line">
                   <span className="terminal-prompt">$</span>
@@ -164,11 +237,27 @@ function App() {
           </div>
           <div className="stat-divider"></div>
           <div className="stat-item">
-            <span className="stat-number">1+</span>
+            <span className="stat-number">1.5+</span>
             <span className="stat-label">{t.hero.experience}</span>
           </div>
         </div>
       </section>
+
+      {/* Tech Marquee */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((group) => (
+            <div className="marquee-group" key={group}>
+              {MARQUEE_ITEMS.map((item) => (
+                <span className="marquee-item" key={`${group}-${item}`}>
+                  <span className="marquee-star">✦</span>
+                  {item}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* About Section */}
       <section id="about" className="content-section fade-in">
@@ -183,9 +272,9 @@ function App() {
 
         <div className="about-grid">
           <div className="about-left">
-            <p className="about-bio">{t.about.bio1}</p>
-            <p className="about-bio">{t.about.bio2}</p>
-            <p className="about-bio">{t.about.bio3}</p>
+            <p className="about-bio">{renderRichText(t.about.bio1)}</p>
+            <p className="about-bio">{renderRichText(t.about.bio2)}</p>
+            <p className="about-bio">{renderRichText(t.about.bio3)}</p>
 
             <div className="about-info-grid">
               <a className="info-card info-card-link fade-in-left" href={EMAIL_URL}>
@@ -220,6 +309,20 @@ function App() {
           </div>
 
           <div className="about-right">
+            <div className="about-photo-card fade-in-right">
+              <img
+                src={girl}
+                alt="Gozal Karimjonova"
+                className="about-photo"
+              />
+              <div className="about-photo-overlay">
+                <span className="about-photo-badge">{t.hero.badge}</span>
+                <div className="about-photo-caption">
+                  <strong>Gozal Karimjonova</strong>
+                  <span>React • UI/UX • Figma</span>
+                </div>
+              </div>
+            </div>
             <div className="role-card fade-in-right">
               <span className="role-icon">💻</span>
               <div>
@@ -254,8 +357,10 @@ function App() {
             {t.skills.title.split(" ").slice(-1)}
           </span>
         </h2>
-        <p className="section-subtitle">{t.skills.subtitle}</p>            <div className="skill-category fade-in">
-          <h3 className="skill-category-title">FRONTEND</h3>
+        <p className="section-subtitle">{t.skills.subtitle}</p>
+        <div className="skills-grid">
+          <div className="skill-category fade-in">
+            <h3 className="skill-category-title">FRONTEND</h3>
           <div className="skill-tags">
             <span className="skill-tag"><span className="skill-tag-icon">⚛</span> React.js</span>
             <span className="skill-tag"><span className="skill-tag-icon">▲</span> Next.js</span>
@@ -268,29 +373,32 @@ function App() {
           </div>
         </div>            <div className="skill-category fade-in">
           <h3 className="skill-category-title">UI / DESIGN</h3>
-          <div className="skill-tags">
-            <span className="skill-tag"><span className="skill-tag-icon">✦</span> Figma</span>
-            <span className="skill-tag"><span className="skill-tag-icon">◆</span> Canva</span>
-            <span className="skill-tag"><span className="skill-tag-icon">📱</span> Responsive Design</span>
-            <span className="skill-tag"><span className="skill-tag-icon">✨</span> Framer Motion</span>
+            <div className="skill-tags">
+              <span className="skill-tag"><span className="skill-tag-icon">✦</span> Figma</span>
+              <span className="skill-tag"><span className="skill-tag-icon">◆</span> Canva</span>
+              <span className="skill-tag"><span className="skill-tag-icon">📱</span> Responsive Design</span>
+              <span className="skill-tag"><span className="skill-tag-icon">✨</span> Framer Motion</span>
+            </div>
           </div>
-        </div>            <div className="skill-category fade-in">
-          <h3 className="skill-category-title">TOOLS & DEPLOY</h3>
-          <div className="skill-tags">
-            <span className="skill-tag"><span className="skill-tag-icon">🐙</span> Git / GitHub</span>
-            <span className="skill-tag"><span className="skill-tag-icon">▲</span> Vercel</span>
-            <span className="skill-tag"><span className="skill-tag-icon">📦</span> npm / pnpm / yarn</span>
-            <span className="skill-tag"><span className="skill-tag-icon">🟢</span> Node.js</span>
-            <span className="skill-tag"><span className="skill-tag-icon">🍃</span> MongoDB</span>
+          <div className="skill-category fade-in">
+            <h3 className="skill-category-title">TOOLS & DEPLOY</h3>
+            <div className="skill-tags">
+              <span className="skill-tag"><span className="skill-tag-icon">🐙</span> Git / GitHub</span>
+              <span className="skill-tag"><span className="skill-tag-icon">▲</span> Vercel</span>
+              <span className="skill-tag"><span className="skill-tag-icon">📦</span> npm / pnpm / yarn</span>
+              <span className="skill-tag"><span className="skill-tag-icon">🟢</span> Node.js</span>
+              <span className="skill-tag"><span className="skill-tag-icon">🍃</span> MongoDB</span>
+            </div>
           </div>
-        </div>            <div className="skill-category fade-in">
-          <h3 className="skill-category-title">AI & EMERGING</h3>
-          <div className="skill-tags">
-            <span className="skill-tag"><span className="skill-tag-icon">✦</span> ChatGPT / OpenAI</span>
-            <span className="skill-tag"><span className="skill-tag-icon">◐</span> Claude</span>
-            <span className="skill-tag"><span className="skill-tag-icon">▲</span> Cursor</span>
-            <span className="skill-tag"><span className="skill-tag-icon">✧</span> Midjourney</span>
-            <span className="skill-tag"><span className="skill-tag-icon">◆</span> v0 by Vercel</span>
+          <div className="skill-category fade-in">
+            <h3 className="skill-category-title">AI & EMERGING</h3>
+            <div className="skill-tags">
+              <span className="skill-tag"><span className="skill-tag-icon">✦</span> ChatGPT / OpenAI</span>
+              <span className="skill-tag"><span className="skill-tag-icon">◐</span> Claude</span>
+              <span className="skill-tag"><span className="skill-tag-icon">▲</span> Cursor</span>
+              <span className="skill-tag"><span className="skill-tag-icon">✧</span> Midjourney</span>
+              <span className="skill-tag"><span className="skill-tag-icon">◆</span> v0 by Vercel</span>
+            </div>
           </div>
         </div>
       </section>

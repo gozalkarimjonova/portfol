@@ -33,8 +33,9 @@ const AiTools = () => {
         ))}
       </div>
 
-      <p style={{ textAlign: "center", color: "var(--text-muted)", fontSize: "14px", marginTop: "48px" }}>
-        ✦ Sun'iy intellekt va inson ijodkorligini birlashtirib, tezroq va aqlliroq ishlayman ✦
+      <p className="ai-tools-note">
+        ✦ Sun'iy intellekt va inson ijodkorligini birlashtirib, tezroq va
+        aqlliroq ishlayman ✦
       </p>
     </section>
   );

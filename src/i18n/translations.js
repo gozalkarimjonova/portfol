@@ -2,7 +2,7 @@ export const translations = {
   uz: {
     nav: {
       home: "Bosh sahifa",
-      about: "Men haqimda",
+      about: "Men kimman?",
       skills: "Ko'nikmalar",
       experience: "Tajriba",
       certificates: "Sertifikatlar",
@@ -38,18 +38,19 @@ export const translations = {
       status: "Talaba • Frontend yo'nalishi",
     },
     about: {
-      title: "Men haqimda",
-      subtitle: "Qisqacha o'zim haqimda",
+      title: "Men kimman?",
+      subtitle:
+        "G'oyalarni zamonaviy va premium veb-interfeyslarga aylantiradigan frontend dasturchi",
       name: "Ism",
       age: "Yosh",
       country: "Davlat",
       profession: "Kasb",
       bio1:
-        "Men **Gozal Karimjonova**, 16 yoshli Frontend Development talabasi. Uzbekistonda yashayman va veb-dizayn va dasturlash bilan shug'ullanaman.",
+        "Men **Gozal Karimjonova**, 16 yoshli Frontend Development talabasi va UI/UX dizaynga qiziqadigan dasturchiman. **1 yil 6 oylik** amaliy tajribam davomida g'oyani tushunib, uni zamonaviy va qulay interfeysga aylantirishni o'rgandim: avval foydalanuvchi nimani ko'rishi va his qilishini o'ylayman, keyin uni kodga ko'chiraman.",
       bio2:
-        "React, Tailwind CSS va zamonaviy veb-texnologiyalar yordamida premium darajadagi veb-saytlar yarataman. Har doim yangi narsalarni o'rganishga intilaman.",
+        "React, Tailwind CSS va zamonaviy veb-texnologiyalar bilan ishlayman; Figma'da dizayn qilib, uni aniq va moslashuvchan sahifalarga aylantirishni yoqtiraman. Hozirda o'z **startup loyiham** ustida ishlayapman — u hali tugallanmagan, lekin uni bosqichma-bosqich hayotga tatbiq etib boryapman.",
       bio3:
-        "AI vositalaridan foydalanishni va zamonaviy dizayn tendensiyalarini kuzatishni yoqtiraman.",
+        "Har doim yangi narsalarni o'rganishga, zamonaviy dizayn tendensiyalarini kuzatishga va AI vositalari bilan ish jarayonimni tezlashtirishga intilaman. Maqsadim — real muammolarni hal qiladigan, foydalanuvchiga yoqadigan mahsulotlar yaratish.",
       roles: {
         frontend: "Frontend Developer",
         frontendDesc: "React, Tailwind CSS, JavaScript",
@@ -121,7 +122,7 @@ export const translations = {
   ru: {
     nav: {
       home: "Главная",
-      about: "Обо мне",
+      about: "Кто я?",
       skills: "Навыки",
       experience: "Опыт",
       certificates: "Сертификаты",
@@ -157,18 +158,19 @@ export const translations = {
       status: "Студент • Frontend",
     },
     about: {
-      title: "Обо мне",
-      subtitle: "Кратко обо мне",
+      title: "Кто я?",
+      subtitle:
+        "Frontend-разработчик, превращающий идеи в современные и премиальные веб-интерфейсы",
       name: "Имя",
       age: "Возраст",
       country: "Страна",
       profession: "Профессия",
       bio1:
-        "Я **Гозаль Каримджонова**, 16-летняя студентка Frontend Development. Живу в Узбекистане и занимаюсь веб-дизайном и программированием.",
+        "Я **Гозаль Каримджонова**, 16-летняя студентка Frontend Development и разработчик, увлечённая UI/UX-дизайном. За **1 год и 6 месяцев** практического опыта я научилась понимать идею и превращать её в современный и удобный интерфейс: сначала думаю о том, что увидит и почувствует пользователь, а затем переношу это в код.",
       bio2:
-        "Создаю премиальные веб-сайты с помощью React, Tailwind CSS и современных веб-технологий. Всегда стремлюсь к изучению нового.",
+        "Работаю с React, Tailwind CSS и современными веб-технологиями; люблю проектировать в Figma и превращать дизайн в точные и адаптивные страницы. Сейчас работаю над собственным **стартап-проектом** — он ещё не завершён, но я постепенно воплощаю его в жизнь.",
       bio3:
-        "Люлю использовать ИИ-инструменты и следить за современными трендами дизайна.",
+        "Всегда стремлюсь изучать новое, следить за современными трендами дизайна и ускорять рабочий процесс с помощью AI-инструментов. Моя цель — создавать продукты, которые решают реальные проблемы и нравятся пользователям.",
       roles: {
         frontend: "Frontend Разработчик",
         frontendDesc: "React, Tailwind CSS, JavaScript",
@@ -240,7 +242,7 @@ export const translations = {
   en: {
     nav: {
       home: "Home",
-      about: "About",
+      about: "Who Am I?",
       skills: "Skills",
       experience: "Experience",
       certificates: "Certificates",
@@ -276,18 +278,19 @@ export const translations = {
       status: "Student • Frontend",
     },
     about: {
-      title: "About Me",
-      subtitle: "A brief introduction about myself",
+      title: "Who Am I?",
+      subtitle:
+        "A frontend developer turning ideas into modern, premium web interfaces",
       name: "Name",
       age: "Age",
       country: "Country",
       profession: "Profession",
       bio1:
-        "I'm **Gozal Karimjonova**, a 16-year-old Frontend Development student. I live in Uzbekistan and I'm passionate about web design and programming.",
+        "I'm **Gozal Karimjonova**, a 16-year-old Frontend Development student and developer passionate about UI/UX design. Through **1 year and 6 months** of hands-on experience, I've learned to understand an idea and turn it into a modern, intuitive interface: first I think about what the user will see and feel, then I bring it to life in code.",
       bio2:
-        "I build premium websites using React, Tailwind CSS, and modern web technologies. I'm always eager to learn new things.",
+        "I work with React, Tailwind CSS, and modern web technologies; I love designing in Figma and turning designs into precise, responsive pages. Right now I'm working on my own **startup project** — it isn't finished yet, but I'm bringing it to life step by step.",
       bio3:
-        "I love using AI tools and keeping up with modern design trends.",
+        "I'm always eager to learn new things, follow modern design trends, and speed up my workflow with AI tools. My goal is to build products that solve real problems and feel great to use.",
       roles: {
         frontend: "Frontend Developer",
         frontendDesc: "React, Tailwind CSS, JavaScript",
